@@ -1246,15 +1246,13 @@ shows no FlyokaiMarketplace menu items) → <code>assets:install</code> → <cod
 <code>window.__PORTAL_CONFIG__</code> incl. <code>marketplacePrefix=/flyok-portal</code>), the
 marketplace API (<code>/flyok-portal/locations/countries</code>), the doctrine-bundled
 path (<code>/locations/countries/US/subdivisions</code>), a hashed portal asset, <strong>and the
-compiled admin bundle</strong> (<code>/bundles/flyokaimarketplace/administration/assets/
-flyokai-marketplace-*.js</code>) — the last one is the proof that admin built and the
+compiled admin bundle</strong> (<code>/bundles/flyokaimarketplace/administration/assets/ flyokai-marketplace-*.js</code>) — the last one is the proof that admin built and the
 sidebar entries will render.</p>
 <blockquote>
 <p><strong>TODO — ship pre-built admin in the zip.</strong> <code>deploy-plugin.sh</code> runs
 <code>build-administration.sh</code> on the install (~30 s, needs Node + the install's
 npm deps). The Shopware Store recommends shipping pre-built admin so customer
-installs don't need a JS build toolchain. Tooling option: <code>shopware-cli
-extension build</code> builds a single extension in isolation, suitable for
+installs don't need a JS build toolchain. Tooling option: <code>shopware-cli extension build</code> builds a single extension in isolation, suitable for
 packaging into the zip.</p>
 <p><strong>Login prerequisite:</strong> the bundled portal injects the OAuth <code>client_secret</code>
 from system config, persisted only for clients created <em>after</em> the

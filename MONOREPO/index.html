@@ -1027,8 +1027,7 @@ You commit and push here once; the per-package repositories under
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    ├── FlyokaiMarketplace/        -&gt; flyokai/sw-marketplace
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    └── FlyokaiMarketplaceRemote/  -&gt; flyokai/sw-marketplace-remote
 </span></code></pre></div>
-<p>History for every package was imported with <code>git filter-repo
---to-subdirectory-filter</code>, so <code>git log</code> / <code>git blame</code> on any path inside
+<p>History for every package was imported with <code>git filter-repo --to-subdirectory-filter</code>, so <code>git log</code> / <code>git blame</code> on any path inside
 <code>packages/</code> and <code>plugins/</code> shows the package's full original history.</p>
 <h2 id="third-party-forks-not-in-the-monorepo">Third-party forks (NOT in the monorepo)<a class="headerlink" href="#third-party-forks-not-in-the-monorepo" title="Permanent link">&para;</a></h2>
 <p>These are vendored forks of upstream libraries — they keep their upstream

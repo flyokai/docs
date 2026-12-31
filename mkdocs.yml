@@ -1,9 +1,8 @@
 site_name: Flyokai
 site_description: Async PHP application framework — documentation
 site_url: https://docs.flyokai.com/
-repo_url: https://github.com/flyokai/flyokai
-repo_name: flyokai/flyokai
-edit_uri: blob/main/docs/
+repo_url: https://github.com/flyokai
+repo_name: flyokai
 
 theme:
   name: material
@@ -20,7 +19,6 @@ theme:
     - search.highlight
     - content.code.copy
     - content.code.annotate
-    - content.action.edit
   palette:
     - media: "(prefers-color-scheme)"
       primary: custom

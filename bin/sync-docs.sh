@@ -35,7 +35,7 @@ strip_agent_nav() {
 #   ../../<pkg>/README.md[#anchor]                 → github.com/flyokai/<pkg>/blob/main/README.md
 #   ../../<pkg>/AGENTS.md (and CHANGELOG/CONTRIBUTING/SECURITY)
 #   ../../<pkg>/.agents/{skills,commands}/<x>.md   → blob/main/.agents/...
-#   ../.agents/{skills,commands}/<x>.md            → flyokai/flyokai blob/main/.agents/...
+#   ../.agents/..., ../.github/...                 → plain text (flyokai/flyokai is private)
 #   ../README.md                                   → index.md (this site's home page)
 rewrite_links() {
     # Patterns assume the link content is the entire `(...)` of a markdown link.
@@ -45,18 +45,15 @@ rewrite_links() {
     sed -E \
         -e 's@\((\.\./)+([a-z][a-z0-9_-]*)/(README|AGENTS|CHANGELOG|CONTRIBUTING|SECURITY)\.md(#[a-z0-9_-]+)?\)@(https://github.com/flyokai/\2/blob/main/\3.md\4)@g' \
         -e 's@\((\.\./)+([a-z][a-z0-9_-]*)/\.agents/(skills|commands)/([a-z0-9_-]+)\.md\)@(https://github.com/flyokai/\2/blob/main/.agents/\3/\4.md)@g' \
-        -e 's@\((\.\./)*\.agents/(skills|commands)/([a-z0-9_-]+)\.md\)@(https://github.com/flyokai/flyokai/blob/main/.agents/\2/\3.md)@g' \
-        -e 's@\((\.\./)+\.github/([^)]+)\)@(https://github.com/flyokai/flyokai/blob/main/.github/\2)@g' \
+        -e 's@\[([^]]+)\]\((\.\./)*\.agents/[^)]+\)@\1@g' \
+        -e 's@\[([^]]+)\]\((\.\./)+\.github/[^)]+\)@\1@g' \
         -e 's@\(\.\./README\.md\)@(index.md)@g'
 }
 
 # Home page sourced from the framework's README.md.
 # Its links like (docs/cli.md) need to become (cli.md) because the docs
 # tree is flattened on this site — there is no `docs/` subdir.
-# Inject frontmatter so the "Edit this page" link points at the
-# upstream README.md, not the non-existent docs/index.md.
 {
-    printf -- '---\nedit_url: https://github.com/flyokai/flyokai/blob/main/README.md\n---\n\n'
     strip_agent_nav "$SRC/README.md" \
         | sed -E 's@\(docs/([a-z][a-z0-9_-]*\.md)\)@(\1)@g' \
         | rewrite_links
